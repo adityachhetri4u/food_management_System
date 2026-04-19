@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import { useCart } from "../context/CartContext";
 
@@ -48,7 +48,10 @@ export default function CartPage() {
   return (
     <div className="page">
       <section className="panel">
-        <h2>Your Cart</h2>
+        <div className="section-head">
+          <h2>Your Cart</h2>
+          <p className="muted">Review items before placing your order.</p>
+        </div>
         {!items.length && <p className="muted">Your cart is empty.</p>}
         {items.map((item) => (
           <div key={item.food_item_id} className="cart-row">
@@ -79,6 +82,7 @@ export default function CartPage() {
         <button type="button" onClick={handlePlaceOrder} disabled={!items.length || placingOrder}>
           {placingOrder ? "Placing order..." : "Place Order"}
         </button>
+        <p className="auth-switch">Want to add more items? <Link to="/menu">Continue shopping</Link></p>
       </section>
     </div>
   );

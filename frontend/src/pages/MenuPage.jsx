@@ -55,13 +55,16 @@ export default function MenuPage() {
   return (
     <div className="page">
       <section className="panel">
-        <h2>Browse Menu</h2>
+        <div className="section-head">
+          <h2>Browse Menu</h2>
+          <p className="muted">Discover dishes by restaurant, category, and food type.</p>
+        </div>
         <div className="filters">
           <select value={restaurantId} onChange={(event) => setRestaurantId(event.target.value)}>
             <option value="">All Restaurants</option>
             {restaurants.map((restaurant) => (
               <option key={restaurant.restaurant_id} value={restaurant.restaurant_id}>
-                {restaurant.name}
+                {restaurant.restaurant_name || restaurant.name}
               </option>
             ))}
           </select>
@@ -85,6 +88,12 @@ export default function MenuPage() {
       {error && <p className="error">{error}</p>}
 
       <section className="food-grid">
+        {!loading && !foods.length && !error && (
+          <article className="food-card empty-card">
+            <h3>No dishes found</h3>
+            <p className="muted">Try changing your filters or select another restaurant.</p>
+          </article>
+        )}
         {foods.map((food) => (
           <article key={food.food_item_id} className="food-card">
             <p className="chip">{food.restaurant_name}</p>

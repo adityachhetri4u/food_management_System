@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
@@ -13,17 +13,22 @@ export default function Navbar() {
         <h1>Food Management System</h1>
       </div>
       <nav>
-        <Link to="/menu">Menu</Link>
-        <Link to="/cart">Cart ({items.length})</Link>
-        {user?.role === "ADMIN" && <Link to="/admin">Admin</Link>}
+        <NavLink to="/menu">Menu</NavLink>
+        {user && <NavLink to="/orders">Orders</NavLink>}
+        {user && <NavLink to="/profile">Profile</NavLink>}
+        <NavLink to="/cart">Cart ({items.length})</NavLink>
+        {user?.role === "ADMIN" && <NavLink to="/admin">Admin</NavLink>}
         {user ? (
-          <button type="button" onClick={logout} className="ghost-btn">
-            Logout
-          </button>
+          <>
+            <span className="user-chip">{user.full_name || user.username || "User"}</span>
+            <button type="button" onClick={logout} className="ghost-btn">
+              Logout
+            </button>
+          </>
         ) : (
           <>
-            <Link to="/register">Register</Link>
-            <Link to="/">Login</Link>
+            <NavLink to="/register">Register</NavLink>
+            <NavLink to="/">Login</NavLink>
           </>
         )}
       </nav>

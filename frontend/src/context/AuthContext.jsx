@@ -34,6 +34,14 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const updateLocalProfile = (profilePatch) => {
+    setUser((prev) => {
+      const next = { ...(prev || {}), ...profilePatch };
+      localStorage.setItem("current_user", JSON.stringify(next));
+      return next;
+    });
+  };
+
   const value = useMemo(
     () => ({
       user,
@@ -41,6 +49,7 @@ export function AuthProvider({ children }) {
       loading,
       login,
       logout,
+      updateLocalProfile,
     }),
     [user, loading]
   );

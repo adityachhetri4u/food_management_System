@@ -5,6 +5,9 @@ import RegisterPage from "./pages/RegisterPage";
 import MenuPage from "./pages/MenuPage";
 import CartPage from "./pages/CartPage";
 import OrderSummaryPage from "./pages/OrderSummaryPage";
+import OrderHistoryPage from "./pages/OrderHistoryPage";
+import ProfilePage from "./pages/ProfilePage";
+import PaymentPage from "./pages/PaymentPage";
 import AdminPage from "./pages/AdminPage";
 import { useAuth } from "./context/AuthContext";
 
@@ -52,6 +55,30 @@ export default function App() {
           element={
             <ProtectedRoute>
               <OrderSummaryPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/orders"
+          element={
+            <ProtectedRoute>
+              <OrderHistoryPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/payment/:orderId"
+          element={
+            <ProtectedRoute>
+              <PaymentPage />
             </ProtectedRoute>
           }
         />
